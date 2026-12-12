@@ -47,3 +47,35 @@
 #app-mount {
     background-color: rgb(18 20 27 / var(--acrylic-glass-opacity)) !important;
 }
+
+/* Match the rest of the workspace to the chat glass. Leave cards, buttons,
+   menus, and modal surfaces alone so they retain their contrast. */
+:root {
+    --acrylic-panel-tint: rgb(12 14 21 / 0.30);
+    --acrylic-input-tint: rgb(12 14 21 / 0.52);
+}
+
+#app-mount :is(
+    nav[class^="guilds_"],
+    [class^="sidebarList_"],
+    [class^="membersWrap_"],
+    [class^="panels_"],
+    [class^="chat_"] > section[class^="container_"],
+    [class^="chat_"] [class^="chatHeaderBar_"]
+) {
+    background: var(--acrylic-panel-tint) !important;
+}
+
+#app-mount :is(
+    [class^="sidebar_"],
+    [class^="sidebarList_"] :is([class^="container_"]:has(> [class^="header_"]), [class^="privateChannels_"], [class^="scroller_"]),
+    [class^="membersWrap_"] > [class^="members_"],
+    [class^="chatContent_"] > [class^="form_"],
+    [class^="channelTextArea_"] [class^="scrollableContainer_"]
+) {
+    background: transparent !important;
+}
+
+#app-mount [class^="chatContent_"] [class^="channelTextArea_"] {
+    background: var(--acrylic-input-tint) !important;
+}
