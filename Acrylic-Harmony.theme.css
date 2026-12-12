@@ -28,4 +28,12 @@
     0.6 --var-opacity-option with 1.8 --var-color-saturation        */
 }
 
+/* Vesktop / current Discord: remove the opaque app layer and Nitro
+   gradients above the acrylic tint. Match class stems, not build hashes. */
+#app-mount div[class^="app_"] {
+    background-color: transparent !important;
+}
 
+#app-mount :is(div[class^="bg_"], div[class^="chat_"], main[class^="chatContent_"]) {
+    background-image: none !important;
+}
