@@ -37,3 +37,13 @@
 #app-mount :is(div[class^="bg_"], div[class^="chat_"], main[class^="chatContent_"]) {
     background-image: none !important;
 }
+
+/* Keep the wallpaper visible without washing out light text. Apply the
+   tint behind Discord, not to the whole window (which would dim text). */
+:root {
+    --acrylic-glass-opacity: 0.78;
+}
+
+#app-mount {
+    background-color: rgb(18 20 27 / var(--acrylic-glass-opacity)) !important;
+}
