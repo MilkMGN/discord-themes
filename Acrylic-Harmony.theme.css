@@ -28,54 +28,55 @@
     0.6 --var-opacity-option with 1.8 --var-color-saturation        */
 }
 
-/* Vesktop / current Discord: remove the opaque app layer and Nitro
-   gradients above the acrylic tint. Match class stems, not build hashes. */
-#app-mount div[class^="app_"] {
-    background-color: transparent !important;
-}
-
-#app-mount :is(div[class^="bg_"], div[class^="chat_"], main[class^="chatContent_"]) {
-    background-image: none !important;
-}
-
-/* Keep the wallpaper visible without washing out light text. Apply the
-   tint behind Discord, not to the whole window (which would dim text). */
+/* Bazzite / Vesktop glass refresh. The compositor owns desktop blur;
+   these rules only control Discord's own layers and tint. */
 :root {
-    --acrylic-glass-opacity: 0.78;
+    --acrylic-glass-opacity: 0.68;
+    --acrylic-panel-tint: rgb(11 16 26 / 0.20);
+    --acrylic-field-tint: rgb(235 243 255 / 0.08);
+    --acrylic-edge: rgb(235 243 255 / 0.10);
 }
 
 #app-mount {
-    background-color: rgb(18 20 27 / var(--acrylic-glass-opacity)) !important;
+    background: rgb(16 21 31 / var(--acrylic-glass-opacity)) !important;
+    box-shadow: inset 0 0 0 1px var(--acrylic-edge);
 }
 
-/* Match the rest of the workspace to the chat glass. Leave cards, buttons,
-   menus, and modal surfaces alone so they retain their contrast. */
-:root {
-    --acrylic-panel-tint: rgb(12 14 21 / 0.30);
-    --acrylic-input-tint: rgb(12 14 21 / 0.52);
-}
-
+/* Neither the app shell nor nested Nitro surfaces should paint over the glass. */
 #app-mount :is(
-    nav[class^="guilds_"],
-    [class^="sidebarList_"],
-    [class^="membersWrap_"],
-    [class^="panels_"],
-    [class^="chat_"] > section[class^="container_"],
-    [class^="chat_"] [class^="chatHeaderBar_"]
-) {
-    background: var(--acrylic-panel-tint) !important;
-}
-
-#app-mount :is(
-    [class^="sidebar_"],
-    [class^="sidebarList_"] :is([class^="container_"]:has(> [class^="header_"]), [class^="privateChannels_"], [class^="scroller_"]),
-    [class^="membersWrap_"] > [class^="members_"],
-    [class^="chatContent_"] > [class^="form_"],
-    [class^="channelTextArea_"] [class^="scrollableContainer_"]
+    .app_YRXZu0, .app_QbT-Jy, .bg_Fd0FEH,
+    .chat_z_gUBg, .chatContent_z_gUBg, .form_z_gUBg,
+    .sidebar_pog62O, .sidebarListRounded_pog62O,
+    .itemsContainer_5dqHTG, .container_H5ozaj,
+    .privateChannels_u88IQl, .scroller_Bce46W,
+    .members_86es0b, .members_86es0b > div,
+    .header_XH4OpX
 ) {
     background: transparent !important;
 }
 
-#app-mount [class^="chatContent_"] [class^="channelTextArea_"] {
-    background: var(--acrylic-input-tint) !important;
+#app-mount :is(
+    .wrapper_5dqHTG, .sidebarList_pog62O, .container_XH4OpX,
+    .container_ybUK7Z.themed_ybUK7Z, .chatHeaderBar__3e137,
+    .container_86es0b, .panels_pog62O
+) {
+    background: var(--acrylic-panel-tint) !important;
+}
+
+#app-mount .panels_pog62O > :not([class^="container_"]) {
+    background-image: none !important;
+}
+
+#app-mount .channelTextArea_z_gUBg {
+    background: var(--acrylic-field-tint) !important;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--acrylic-edge);
+}
+
+#app-mount .channelTextArea_z_gUBg :is([class^="themedBackground_"], [class^="scrollableContainer_"]) {
+    background: transparent !important;
+}
+
+#app-mount .children_ybUK7Z::after {
+    background: none !important;
 }
