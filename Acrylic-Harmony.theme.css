@@ -114,3 +114,32 @@
 #app-mount .panels_pog62O .button_9U6LUN:is(.buttonActive_9U6LUN, [aria-pressed="true"]) {
     background: rgb(235 243 255 / 0.17) !important;
 }
+
+/* Search and Friends are separate Discord views, not part of the chat pane. */
+#app-mount :is(.searchBar__97492, .searchBar_B1ffsk, .searchBar_wVFOQW) {
+    background: var(--acrylic-field-tint) !important;
+}
+
+#app-mount .searchResultsWrap_a9e706,
+#app-mount .container_zrUwGA,
+#app-mount .container_zrUwGA :is(.tabBody_zrUwGA, [class^="peopleColumn_"], [class^="peopleList_"]) {
+    background: transparent !important;
+}
+
+#app-mount :is(
+    .searchHeader_f3b986,
+    .searchHeader_f3b986 ~ .container_xAKhZr,
+    .nowPlayingColumn_zrUwGA,
+    .container_zrUwGA .container_ybUK7Z
+) {
+    background: var(--acrylic-panel-tint) !important;
+}
+
+#app-mount .searchResultsWrap_a9e706 .searchResult__02a39,
+#app-mount .nowPlayingColumn_zrUwGA [class^="itemCard_"] {
+    background: var(--acrylic-field-tint) !important;
+}
+
+#app-mount .container__55c99 {
+    background: rgb(16 21 31 / 0.88) !important;
+}
