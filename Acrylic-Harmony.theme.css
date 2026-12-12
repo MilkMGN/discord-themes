@@ -80,3 +80,37 @@
 #app-mount .children_ybUK7Z::after {
     background: none !important;
 }
+
+/* Neutral glass for the server rail, member list, and voice shortcut row. */
+#app-mount .wrapper_5dqHTG :is(.scroller_5dqHTG, .itemsContainer_5dqHTG, [role="tree"]),
+#app-mount .wrapper_5dqHTG::before,
+#app-mount .wrapper_5dqHTG::after,
+#app-mount .sidebar_pog62O::after {
+    background: transparent !important;
+}
+
+#app-mount .membersWrap_86es0b {
+    --activity-card-background: rgb(235 243 255 / 0.07) !important;
+}
+
+#app-mount .membersWrap_86es0b :is(.container_g7esM5, [class^="activityCard_"]) {
+    background: var(--activity-card-background) !important;
+}
+
+#app-mount .membersWrap_86es0b .member_86es0b,
+#app-mount .membersWrap_86es0b .member_86es0b :is([class^="childContainer_"], [class^="layout_"]) {
+    background: transparent !important;
+}
+
+#app-mount .membersWrap_86es0b .member_86es0b:is(:hover, :focus-visible, [aria-selected="true"], [class*="selected_"]) {
+    background: rgb(235 243 255 / 0.10) !important;
+}
+
+#app-mount .panels_pog62O .button_9U6LUN.buttonColor_9U6LUN {
+    background: var(--acrylic-field-tint) !important;
+}
+
+#app-mount .panels_pog62O .button_9U6LUN.buttonColor_9U6LUN:not(:disabled, [aria-disabled="true"], .disabledButtonWrapper_adca65):is(:hover, :focus-visible),
+#app-mount .panels_pog62O .button_9U6LUN:is(.buttonActive_9U6LUN, [aria-pressed="true"]) {
+    background: rgb(235 243 255 / 0.17) !important;
+}
