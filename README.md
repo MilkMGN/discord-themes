@@ -17,6 +17,18 @@ https://s-k-y-l-i.github.io/discord-themes/Acrylic-Harmony.theme.css
  - For even better experience, I recommend to also use Mica for Everyone, available [here](https://github.com/MicaForEveryone/MicaForEveryone/releases).
  - If using multiple themes, <u>**place Acrylic theme for last**</u>!
 
+#### macOS (Vesktop): native glass
+
+For macOS, use Acrylic Harmony with the optional [macOS compatibility add-on](https://github.com/MilkMGN/discord-themes/blob/main/Acrylic-macOS-addon.theme.css). The add-on clears newer Discord background layers and applies a dark translucent tint, without changing the text opacity. It is opt-in; Linux and Windows themes are unchanged.
+
+1. In **Vencord → Themes**, enable Acrylic Harmony (and Acrylic Popups, if desired).
+2. Open the add-on's [raw CSS](https://raw.githubusercontent.com/MilkMGN/discord-themes/main/Acrylic-macOS-addon.theme.css), copy it into **Vencord → Quick CSS**, and enable Quick CSS. Alternatively, install it as a local theme and enable it after Acrylic Harmony. Do not apply it twice.
+3. In **Vencord** settings, select **HUD** for **MacOS Window vibrancy style**. Keep **Enable window transparency** off so the window remains resizable.
+4. Fully quit Vesktop with **Cmd+Q** and reopen it. Test in a normal window with the desktop or another window visible behind it (not native macOS full-screen).
+5. If the window remains opaque, confirm macOS **System Settings → Accessibility → Display → Reduce transparency** is off.
+
+The CSS cannot add native window transparency by itself; Vesktop's macOS vibrancy supplies that effect. Tested with Vesktop 1.7.3 on macOS.
+
 #### Acrylic Harmony - Fully Transparent
 This theme adds the transparency effect to your whole Discord client. It's compatible with all of the Nitro Themes too.<br>
  - **Theme settings:**

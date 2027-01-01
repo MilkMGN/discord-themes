@@ -1,0 +1,46 @@
+/**
+ * @name Acrylic Harmony — macOS compatibility
+ * @description Native macOS glass support for Acrylic Harmony on Vesktop. Enable after the base theme.
+ * @version 1.0.0
+ * @source https://github.com/MilkMGN/discord-themes
+ */
+
+/* Acrylic Harmony: macOS compatibility — dark native glass */
+html {
+    background: rgb(16 21 31 / 68%) !important;
+    background-image: none !important;
+}
+body, #app-mount {
+    background: transparent !important;
+    background-image: none !important;
+}
+body::before {
+    background: transparent !important;
+}
+:root, #app-mount, #app-mount :is(.theme-dark, .theme-darker, .theme-midnight, .custom-theme-background) {
+    --background-base-lowest: transparent !important;
+    --background-base-lower: transparent !important;
+    --background-base-low: transparent !important;
+    --background-primary: rgb(16 21 31 / 16%) !important;
+    --background-secondary: rgb(11 16 26 / 20%) !important;
+    --background-tertiary: rgb(11 16 26 / 28%) !important;
+    --bg-base-primary: transparent !important;
+    --bg-base-secondary: transparent !important;
+    --bg-base-tertiary: transparent !important;
+    --bg-overlay-app-frame: transparent !important;
+    --bg-overlay-chat: transparent !important;
+    --custom-theme-background: none !important;
+}
+#app-mount :is([class^="appMount_"], [class^="app_"], [class^="bg_"], [class^="layers_"], [class^="base_"], [class^="content_"]:has(> [class^="sidebar_"]), [class^="sidebar_"], [class^="sidebarList_"], [class^="guilds_"], [class^="privateChannels_"], [class^="chat_"], [class^="chatContent_"], [class^="messagesWrapper_"], [class^="membersWrap_"], [class^="members_"], [class^="channelTextArea_"], [class^="panels_"], [class^="page_"], [class^="container_"]:has(> [class^="messagesWrapper_"])) {
+    background: transparent !important;
+    background-image: none !important;
+}
+#app-mount [class^="sidebar_"] {
+    background: rgb(11 16 26 / 20%) !important;
+}
+#app-mount [class^="channelTextArea_"] {
+    background: rgb(235 243 255 / 8%) !important;
+}
+#app-mount :is([class^="bg_"], [class^="base_"])::before {
+    background-image: none !important;
+}
